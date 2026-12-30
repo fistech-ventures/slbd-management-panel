@@ -97,9 +97,6 @@ const PrintStatementPage = () => {
       </h2>
       <section className="mb-5 flex justify-between gap-6 border-b pb-4">
         <div>
-          {statement.party.customerType && (
-            <Tag>{statement.party.customerType}</Tag>
-          )}
           {statement.party.employeeId && (
             <Tag color="green">{statement.party.employeeId}</Tag>
           )}
@@ -228,47 +225,102 @@ const PrintStatementPage = () => {
         }
         .statement-table:not(.with-party-roles) th:nth-child(1),
         .statement-table:not(.with-party-roles) td:nth-child(1) {
-          width: 10%;
+          width: 8%;
         }
         .statement-table:not(.with-party-roles) th:nth-child(2),
         .statement-table:not(.with-party-roles) td:nth-child(2) {
-          width: 11%;
+          width: 13%;
         }
         .statement-table:not(.with-party-roles) th:nth-child(3),
         .statement-table:not(.with-party-roles) td:nth-child(3) {
-          width: 34%;
+          width: 26%;
+        }
+        .statement-table:not(.with-party-roles) th:nth-child(4),
+        .statement-table:not(.with-party-roles) td:nth-child(4) {
+          width: 7%;
+        }
+        .statement-table:not(.with-party-roles) th:nth-child(5),
+        .statement-table:not(.with-party-roles) td:nth-child(5) {
+          width: 4%;
+        }
+        .statement-table:not(.with-party-roles) th:nth-child(6),
+        .statement-table:not(.with-party-roles) td:nth-child(6),
+        .statement-table:not(.with-party-roles) th:nth-child(7),
+        .statement-table:not(.with-party-roles) td:nth-child(7),
+        .statement-table:not(.with-party-roles) th:nth-child(8),
+        .statement-table:not(.with-party-roles) td:nth-child(8) {
+          width: 10%;
+        }
+        .statement-table:not(.with-party-roles) th:nth-child(9),
+        .statement-table:not(.with-party-roles) td:nth-child(9) {
+          width: 10%;
         }
         .statement-table.with-party-roles th:nth-child(1),
         .statement-table.with-party-roles td:nth-child(1) {
-          width: 9%;
+          width: 8%;
         }
         .statement-table.with-party-roles th:nth-child(2),
         .statement-table.with-party-roles td:nth-child(2) {
-          width: 7%;
+          width: 9%;
+          white-space: nowrap;
         }
         .statement-table.with-party-roles th:nth-child(3),
         .statement-table.with-party-roles td:nth-child(3) {
-          width: 10%;
+          width: 12%;
         }
         .statement-table.with-party-roles th:nth-child(4),
         .statement-table.with-party-roles td:nth-child(4) {
-          width: 31%;
+          width: 21%;
+        }
+        .statement-table.with-party-roles th:nth-child(5),
+        .statement-table.with-party-roles td:nth-child(5) {
+          width: 7%;
+        }
+        .statement-table.with-party-roles th:nth-child(6),
+        .statement-table.with-party-roles td:nth-child(6) {
+          width: 4%;
+        }
+        .statement-table.with-party-roles th:nth-child(7),
+        .statement-table.with-party-roles td:nth-child(7),
+        .statement-table.with-party-roles th:nth-child(8),
+        .statement-table.with-party-roles td:nth-child(8),
+        .statement-table.with-party-roles th:nth-child(9),
+        .statement-table.with-party-roles td:nth-child(9) {
+          width: 9.5%;
+        }
+        .statement-table.with-party-roles th:nth-child(10),
+        .statement-table.with-party-roles td:nth-child(10) {
+          width: 10.5%;
         }
         .statement-table th,
         .statement-table tfoot th {
           font-weight: 700;
+          text-align: center;
         }
         .statement-table .number {
           text-align: right;
           white-space: nowrap;
+          font-variant-numeric: tabular-nums;
+          padding-left: 3px;
+          padding-right: 3px;
+        }
+        .statement-table th.number {
+          text-align: center;
+        }
+        .statement-print strong {
+          white-space: nowrap;
+        }
+        .summary-label {
+          white-space: nowrap;
         }
         .statement-table .narration {
           white-space: normal;
-          min-width: 280px;
+          min-width: 0;
         }
         @media print {
           @page {
-            margin: 12mm;
+            size: A4 portrait;
+            margin: 10mm;
           }
           .no-print {
             display: none;
@@ -279,6 +331,11 @@ const PrintStatementPage = () => {
           .statement-print {
             max-width: none;
             padding: 0;
+            font-size: 10px;
+          }
+          .statement-table th,
+          .statement-table td {
+            padding: 4px 5px;
             font-size: 10px;
           }
           thead {
@@ -299,7 +356,7 @@ const Summary: React.FC<{
   emphasized?: boolean;
 }> = ({ label, value, emphasized }) => (
   <div className={emphasized ? "border border-black p-2" : "p-2"}>
-    <div className="text-xs">{label}</div>
+    <div className="summary-label text-xs">{label}</div>
     <strong>{formatStatementMoney(value)}</strong>
   </div>
 );

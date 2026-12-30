@@ -171,9 +171,6 @@ const LedgerStatementView: React.FC<IProps> = ({ options, query }) => {
             <Typography.Title level={4} className="!mb-1">
               {statement.party.name}
             </Typography.Title>
-            {statement.party.customerType && (
-              <Tag>{statement.party.customerType}</Tag>
-            )}
             {statement.party.employeeId && (
               <Tag color="green">{statement.party.employeeId}</Tag>
             )}
